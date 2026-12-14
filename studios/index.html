@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CFamily Studio</title><link rel="stylesheet" href="style.css"></head>
+<body><header><img src="../assets/icons/cfamily.svg" alt="" width="64" height="64"><div><h1>CFamily Studio</h1><p>CRYO ULTRA FUSION · Offline engineering cockpit</p></div></header>
+<main><label for="filter">Search engineering domains</label><input id="filter" type="search" placeholder="C#, compiler, GPU…"><p id="count" aria-live="polite"></p><section id="catalog" aria-label="Engineering areas"></section><section class="panel"><h2>Compiler command generator</h2><label for="dialect">Dialect</label><select id="dialect"><option value="cplus">C+</option><option value="csharp2">C##</option></select><pre id="command"></pre><button id="copy">Copy command</button><p id="status" role="status"></p><p>Commands are suggestions for a local terminal. This page never executes source code.</p></section></main>
+<script src="app.js"></script></body></html>

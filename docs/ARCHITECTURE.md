@@ -1,0 +1,4 @@
+# Architecture
+CMake builds a portable C ABI with C and C++ consumers. .NET projects are independent. GPU, Apple and research examples have separate toolchain requirements; the default build does not require them. Experimental language front-end uses a bounded parser and emits source, not native machine code. Studio is a static offline browser UI, not an IDE/debugger or a sandbox for running code. 
+## Trust boundaries
+Never run untrusted source on the host. Compiler front-end rejects arbitrary Python calls and limits input; generated programs should still run in a disposable sandbox for untrusted users. Backend is a local learning example without authentication or production deployment. Loopback example binds only to localhost. Physical embedded devices, CUDA hardware and commercial production deployments are not validated.

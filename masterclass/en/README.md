@@ -1,0 +1,16 @@
+# CFamily Masterclass EN
+
+Starter learning modules (12 tracks); complete the exercises and collect evidence.
+
+- [System Engineering](system.md)
+- [Embedded Engineering](embedded.md)
+- [Game Engineering](game.md)
+- [Desktop Engineering](desktop.md)
+- [Mobile Engineering](mobile.md)
+- [AI Engineering](ai.md)
+- [Backend Engineering](backend.md)
+- [Network Engineering](network.md)
+- [Security Engineering](security.md)
+- [Graphics Engineering](graphics.md)
+- [Compiler Engineering](compiler.md)
+- [DevOps Engineering](devops.md)

@@ -29,3 +29,8 @@ if(BUILD_TESTING)
 endif()
 install(TARGETS cfamily ARCHIVE DESTINATION lib)
 install(FILES sdk/include/cfamily.h DESTINATION include)
+
+add_executable(engineering_lab engineering/examples.cpp)
+if(BUILD_TESTING)
+  add_test(NAME engineering_lab COMMAND engineering_lab)
+endif()
