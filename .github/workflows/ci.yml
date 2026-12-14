@@ -19,7 +19,7 @@ jobs:
       - run: cmake --build build --config Debug
       - run: ctest --test-dir build -C Debug --output-on-failure
       - run: cmake --install build --config Debug --prefix sdk-install
-      - run: cmake -S tests/sdk-consumer -B consumer-build -DCMAKE_PREFIX_PATH=${{ github.workspace }}/sdk-install
+      - run: cmake -S tests/sdk-consumer -B consumer-build "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/sdk-install"
       - run: cmake --build consumer-build --config Debug
       - run: ctest --test-dir consumer-build -C Debug --output-on-failure
   managed:
@@ -36,43 +36,10 @@ jobs:
           dotnet new console -o /tmp/csharp2 --framework net8.0
           python3 experimental/compiler.py csharp2 experimental/c-double-sharp/answer.csharp2 /tmp/csharp2/Program.cs
           dotnet build /tmp/csharp2 -o /tmp/csharp2-out
-          test "$(dotnet /tmp/csharp2-out/csharp2.dll)" = 
-  compiler:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - run: python3 engineering/network/loopback.py
-      - run: |
-          python3 experimental/compiler.py cplus experimental/c-plus/answer.cplus /tmp/answer.c
-          cc -std=c17 -Wall -Wextra -Werror /tmp/answer.c -o /tmp/answer
-          test "$(/tmp/answer)" = $'42\n30'
-      - run: |
-          python3 experimental/compiler.py cplus experimental/c-plus/variables.cplus /tmp/variables.c
-          cc -std=c17 -Wall -Wextra -Werror /tmp/variables.c -o /tmp/variables
-          test "$(/tmp/variables)" = 
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: clang -fobjc-arc -framework Foundation languages/objective-c/main.m -o objc && ./objc
-      - run: clang++ -std=c++20 -fobjc-arc -framework Foundation languages/objective-cpp/main.mm -o objcpp && ./objcpp
-42\n-6'
-      - run: node --check studios/app.js
-      - run: node --test tests/studio.test.cjs
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: clang -fobjc-arc -framework Foundation languages/objective-c/main.m -o objc && ./objc
-      - run: clang++ -std=c++20 -fobjc-arc -framework Foundation languages/objective-cpp/main.mm -o objcpp && ./objcpp
-42\n30'
+          test "$(dotnet /tmp/csharp2-out/csharp2.dll)" = "$(printf '42\n30')"
           python3 experimental/compiler.py csharp2 experimental/c-double-sharp/variables.csharp2 /tmp/csharp2/Program.cs
           dotnet build /tmp/csharp2 -o /tmp/csharp2-out
-          test "$(dotnet /tmp/csharp2-out/csharp2.dll)" = 
+          test "$(dotnet /tmp/csharp2-out/csharp2.dll)" = "$(printf '42\n-6')"
   compiler:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -83,52 +50,10 @@ jobs:
       - run: |
           python3 experimental/compiler.py cplus experimental/c-plus/answer.cplus /tmp/answer.c
           cc -std=c17 -Wall -Wextra -Werror /tmp/answer.c -o /tmp/answer
-          test "$(/tmp/answer)" = $'42\n30'
-      - run: |
+          test "$(/tmp/answer)" = "$(printf '42\n30')"
           python3 experimental/compiler.py cplus experimental/c-plus/variables.cplus /tmp/variables.c
           cc -std=c17 -Wall -Wextra -Werror /tmp/variables.c -o /tmp/variables
-          test "$(/tmp/variables)" = 
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: clang -fobjc-arc -framework Foundation languages/objective-c/main.m -o objc && ./objc
-      - run: clang++ -std=c++20 -fobjc-arc -framework Foundation languages/objective-cpp/main.mm -o objcpp && ./objcpp
-42\n-6'
-      - run: node --check studios/app.js
-      - run: node --test tests/studio.test.cjs
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: clang -fobjc-arc -framework Foundation languages/objective-c/main.m -o objc && ./objc
-      - run: clang++ -std=c++20 -fobjc-arc -framework Foundation languages/objective-cpp/main.mm -o objcpp && ./objcpp
-42\n-6'
-  compiler:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - run: python3 engineering/network/loopback.py
-      - run: |
-          python3 experimental/compiler.py cplus experimental/c-plus/answer.cplus /tmp/answer.c
-          cc -std=c17 -Wall -Wextra -Werror /tmp/answer.c -o /tmp/answer
-          test "$(/tmp/answer)" = $'42\n30'
-      - run: |
-          python3 experimental/compiler.py cplus experimental/c-plus/variables.cplus /tmp/variables.c
-          cc -std=c17 -Wall -Wextra -Werror /tmp/variables.c -o /tmp/variables
-          test "$(/tmp/variables)" = 
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: clang -fobjc-arc -framework Foundation languages/objective-c/main.m -o objc && ./objc
-      - run: clang++ -std=c++20 -fobjc-arc -framework Foundation languages/objective-cpp/main.mm -o objcpp && ./objcpp
-42\n-6'
+          test "$(/tmp/variables)" = "$(printf '42\n-6')"
       - run: node --check studios/app.js
       - run: node --test tests/studio.test.cjs
   apple:
