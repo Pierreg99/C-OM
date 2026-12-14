@@ -1,0 +1,4 @@
+let base: i32 = 6;
+let factor: i32 = 7;
+say base * factor;
+say -base;

@@ -14,3 +14,7 @@ Einstiegsmodule (12 Bereiche); Übungen durchführen und Nachweise sammeln.
 - [Grafikentwicklung](graphics.md)
 - [Compilerentwicklung](compiler.md)
 - [DevOps-Entwicklung](devops.md)
+
+## Vertiefung
+- [Compiler II](compiler-v2.md)
+- [SDK II](sdk-v2.md)
