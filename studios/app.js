@@ -3,24 +3,25 @@ const areas = [{"id":"system","title":"System Engineering","desc":"C SDK, checke
 const $ = id => document.getElementById(id);
 function render() {
   const query = $("filter").value.trim().toLowerCase();
-  const matches = areas.filter(a => [a.title,a.desc,a.id].join(" ").toLowerCase().includes(query));
+  const matches = StudioModel.search(areas,query);
   $("catalog").replaceChildren();
   for (const a of matches) {
     const card = document.createElement("article");
     const title = document.createElement("h2"); title.textContent = a.title;
     const desc = document.createElement("p"); desc.textContent = a.desc;
     const link = document.createElement("a"); link.href = "../" + a.path; link.textContent = "Open source / guide";
-    card.append(title,desc,link); $("catalog").append(card);
+    const lesson = document.createElement("a"); lesson.href = StudioModel.lesson(a.id,$("lesson-language").value); lesson.textContent = " · Masterclass";
+    card.append(title,desc,link,lesson); $("catalog").append(card);
   }
   $("count").textContent = matches.length + " / " + areas.length + " domains";
 }
 function command() {
-  $("command").textContent = $("dialect").value === "cplus"
-    ? "python3 experimental/compiler.py cplus experimental/c-plus/answer.cplus answer.c"
-    : "python3 experimental/compiler.py csharp2 experimental/c-double-sharp/answer.csharp2 Program.cs";
+  $("command").textContent = StudioModel.command($("dialect").value,$("sample").value);
 }
 $("filter").addEventListener("input",render);
 $("dialect").addEventListener("change",command);
+$("sample").addEventListener("change",command);
+$("lesson-language").addEventListener("change",render);
 $("copy").addEventListener("click",async () => {
   try { await navigator.clipboard.writeText($("command").textContent); $("status").textContent="Copied."; }
   catch { $("status").textContent="Clipboard unavailable; select and copy the command manually."; }

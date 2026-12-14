@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(CFamilyLab VERSION 0.1.0 LANGUAGES C CXX)
+project(CFamilyLab VERSION 0.2.0 LANGUAGES C CXX)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 20)
@@ -8,7 +8,11 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_EXTENSIONS OFF)
 include(CTest)
 add_library(cfamily STATIC sdk/src/cfamily.c)
-target_include_directories(cfamily PUBLIC sdk/include)
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+target_include_directories(cfamily PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/sdk/include>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 if(MSVC)
   target_compile_options(cfamily PRIVATE /W4)
 else()
@@ -27,8 +31,18 @@ if(BUILD_TESTING)
   add_test(NAME embedded_lab COMMAND embedded_lab)
   add_test(NAME native_tests COMMAND native_tests)
 endif()
-install(TARGETS cfamily ARCHIVE DESTINATION lib)
-install(FILES sdk/include/cfamily.h DESTINATION include)
+install(TARGETS cfamily EXPORT CFamilyTargets ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(FILES sdk/include/cfamily.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+set(CFAMILY_CONFIG_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/CFamily")
+configure_package_config_file(cmake/CFamilyConfig.cmake.in
+  "${CMAKE_CURRENT_BINARY_DIR}/CFamilyConfig.cmake"
+  INSTALL_DESTINATION "${CFAMILY_CONFIG_DIR}")
+write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/CFamilyConfigVersion.cmake"
+  VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
+install(EXPORT CFamilyTargets NAMESPACE CFamily:: DESTINATION "${CFAMILY_CONFIG_DIR}")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/CFamilyConfig.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/CFamilyConfigVersion.cmake"
+  DESTINATION "${CFAMILY_CONFIG_DIR}")
 
 add_executable(engineering_lab engineering/examples.cpp)
 if(BUILD_TESTING)

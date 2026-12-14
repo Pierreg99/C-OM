@@ -14,3 +14,11 @@ uint32_t cf_checksum(const uint8_t *data, size_t length) {
     }
     return hash;
 }
+
+int cf_mul_i32(int32_t a, int32_t b, int32_t *out) {
+    if (!out) return 0;
+    int64_t product = (int64_t)a * (int64_t)b;
+    if (product < INT32_MIN || product > INT32_MAX) return 0;
+    *out = (int32_t)product;
+    return 1;
+}

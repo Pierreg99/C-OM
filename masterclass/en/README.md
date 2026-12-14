@@ -14,3 +14,7 @@ Starter learning modules (12 tracks); complete the exercises and collect evidenc
 - [Graphics Engineering](graphics.md)
 - [Compiler Engineering](compiler.md)
 - [DevOps Engineering](devops.md)
+
+## Advanced modules
+- [Compiler II](compiler-v2.md)
+- [SDK II](sdk-v2.md)

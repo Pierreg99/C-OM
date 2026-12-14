@@ -1,25 +1,25 @@
 # 100 prioritized phases
 
-Ten ordered waves; dependencies flow from core build to release. Implemented files are not proof of successful execution. Mark phases complete only after their acceptance evidence is observed. All phases start OPEN; this foundation PR delivers starter artifacts for many but does not close all 100. GPU/device, production IDE and release gates are explicitly open.
+Ten ordered waves; dependencies flow from core build to release. Implemented files are not proof of successful execution. Mark phases complete only after their acceptance evidence is observed. Checked phases have baseline artifact or CI evidence (see [verification ledger](VERIFICATION.md)); new runtime changes remain open pending their own CI. A checked configuration phase does not imply hardware support. GPU/device, production IDE and release gates are explicitly open.
 
 ## Wave 1: Repository and baseline
-- [ ] 001 — Pin main revision
-- [ ] 002 — Create feature branch
-- [ ] 003 — Define CMake project
-- [ ] 004 — Set C17 target
-- [ ] 005 — Set C++20 target
-- [ ] 006 — Define SDK C ABI
-- [ ] 007 — Add ignore rules
-- [ ] 008 — Add CTest registration
-- [ ] 009 — Document architecture
+- [x] 001 — Pin main revision
+- [x] 002 — Create feature branch
+- [x] 003 — Define CMake project
+- [x] 004 — Set C17 target
+- [x] 005 — Set C++20 target
+- [x] 006 — Define SDK C ABI
+- [x] 007 — Add ignore rules
+- [x] 008 — Add CTest registration
+- [x] 009 — Document architecture
 - [ ] 010 — Verify build matrix
 
 ## Wave 2: C engineering
-- [ ] 011 — C sample program
-- [ ] 012 — Checked integer arithmetic
-- [ ] 013 — Byte checksum
-- [ ] 014 — Overflow tests
-- [ ] 015 — Null pointer tests
+- [x] 011 — C sample program
+- [x] 012 — Checked integer arithmetic
+- [x] 013 — Byte checksum
+- [x] 014 — Overflow tests
+- [x] 015 — Null pointer tests
 - [ ] 016 — Memory allocation module
 - [ ] 017 — File I/O module
 - [ ] 018 — Concurrency module
@@ -27,10 +27,10 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 020 — C benchmark suite
 
 ## Wave 3: C++ engineering
-- [ ] 021 — C++ sample
-- [ ] 022 — C ABI integration
-- [ ] 023 — Fixed-step simulation
-- [ ] 024 — Linear classifier
+- [x] 021 — C++ sample
+- [x] 022 — C ABI integration
+- [x] 023 — Fixed-step simulation
+- [x] 024 — Linear classifier
 - [ ] 025 — RAII resource exercise
 - [ ] 026 — Generic algorithms module
 - [ ] 027 — Threading module
@@ -39,11 +39,11 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 030 — Native performance report
 
 ## Wave 4: C# engineering
-- [ ] 031 — Console project
-- [ ] 032 — Checked arithmetic sample
-- [ ] 033 — ASP.NET health endpoint
-- [ ] 034 — Checked-add API
-- [ ] 035 — HTTP smoke script
+- [x] 031 — Console project
+- [x] 032 — Checked arithmetic sample
+- [x] 033 — ASP.NET health endpoint
+- [x] 034 — Checked-add API
+- [x] 035 — HTTP smoke script
 - [ ] 036 — Managed SDK bindings
 - [ ] 037 — Async cancellation exercise
 - [ ] 038 — Desktop client
@@ -53,7 +53,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 ## Wave 5: Platform and embedded
 - [ ] 041 — Objective-C example
 - [ ] 042 — Objective-C++ example
-- [ ] 043 — Embedded tick simulation
+- [x] 043 — Embedded tick simulation
 - [ ] 044 — C++/CLI sample
 - [ ] 045 — D sample
 - [ ] 046 — C3 sample
@@ -75,20 +75,20 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 060 — GPU performance evidence
 
 ## Wave 7: Experimental compilers
-- [ ] 061 — Define C+ statement syntax
-- [ ] 062 — Define C## statement syntax
-- [ ] 063 — Implement AST frontend
-- [ ] 064 — Implement C emitter
-- [ ] 065 — Implement C# emitter
-- [ ] 066 — Reject unsupported operators
-- [ ] 067 — Check overflow and size
-- [ ] 068 — Add unit tests
-- [ ] 069 — Extend grammar with typed variables
-- [ ] 070 — Implement IR and source diagnostics
+- [x] 061 — Define C+ statement syntax
+- [x] 062 — Define C## statement syntax
+- [x] 063 — Implement AST frontend
+- [x] 064 — Implement C emitter
+- [x] 065 — Implement C# emitter
+- [x] 066 — Reject unsupported operators
+- [x] 067 — Check overflow and size
+- [x] 068 — Add unit tests
+- [x] 069 — Extend grammar with typed variables
+- [x] 070 — Implement IR and source diagnostics
 
 ## Wave 8: SDK and Studio
-- [ ] 071 — C SDK header
-- [ ] 072 — SDK installation
+- [x] 071 — C SDK header
+- [x] 072 — SDK installation
 - [ ] 073 — Studio page
 - [ ] 074 — Engineering catalog
 - [ ] 075 — Search filter
@@ -99,24 +99,24 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 080 — SDK packaging
 
 ## Wave 9: Documentation and agents
-- [ ] 081 — DE module index
-- [ ] 082 — EN module index
-- [ ] 083 — DE twelve domain exercises
-- [ ] 084 — EN twelve domain exercises
-- [ ] 085 — Agent role contracts
-- [ ] 086 — Governance rules
-- [ ] 087 — Hero SVG
-- [ ] 088 — CFamily icon
-- [ ] 089 — CTA SVG assets
-- [ ] 090 — Deepen bilingual masterclass
+- [x] 081 — DE module index
+- [x] 082 — EN module index
+- [x] 083 — DE twelve domain exercises
+- [x] 084 — EN twelve domain exercises
+- [x] 085 — Agent role contracts
+- [x] 086 — Governance rules
+- [x] 087 — Hero SVG
+- [x] 088 — CFamily icon
+- [x] 089 — CTA SVG assets
+- [x] 090 — Deepen bilingual masterclass
 
 ## Wave 10: Quality and release
-- [ ] 091 — Native CI matrix
-- [ ] 092 — Managed CI job
-- [ ] 093 — Compiler CI job
-- [ ] 094 — Apple CI job
-- [ ] 095 — Loopback smoke
-- [ ] 096 — Browser syntax check
+- [x] 091 — Native CI matrix
+- [x] 092 — Managed CI job
+- [x] 093 — Compiler CI job
+- [x] 094 — Apple CI job
+- [x] 095 — Loopback smoke
+- [x] 096 — Browser syntax check
 - [ ] 097 — Dependency pin audit
 - [ ] 098 — Sanitizers and fuzzing
 - [ ] 099 — Collect all test/device evidence
