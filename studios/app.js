@@ -1,0 +1,28 @@
+"use strict";
+const areas = [{"id":"system","title":"System Engineering","desc":"C SDK, checked arithmetic and CMake","path":"sdk/src/cfamily.c"},{"id":"embedded","title":"Embedded Engineering","desc":"Host tick/LED simulation (no real hardware)","path":"languages/embedded-c/main.c"},{"id":"game","title":"Game Engineering","desc":"Fixed-step motion and collision example","path":"engineering/examples.cpp"},{"id":"desktop","title":"Desktop Engineering","desc":"Offline browser-based Studio; no native desktop shell","path":"studios/index.html"},{"id":"mobile","title":"Mobile Engineering","desc":"Portable C ABI; Android/iOS device integration planned","path":"sdk/include/cfamily.h"},{"id":"ai","title":"AI Engineering","desc":"Tiny linear classifier inference and CUDA smoke example","path":"engineering/examples.cpp"},{"id":"backend","title":"Backend Engineering","desc":"ASP.NET health and checked-add API","path":"engineering/backend/Program.cs"},{"id":"network","title":"Network Engineering","desc":"Loopback TCP request/reply with timeout","path":"engineering/network/loopback.py"},{"id":"security","title":"Security Engineering","desc":"Bounds and overflow checks; negative compiler tests","path":"tests/test_compiler.py"},{"id":"graphics","title":"Graphics Engineering","desc":"GLSL triangle and HLSL pixel shader","path":"shaders/triangle.vert"},{"id":"compiler","title":"Compiler Engineering","desc":"Bounded C+ and C## transpiler","path":"experimental/compiler.py"},{"id":"devops","title":"DevOps Engineering","desc":"Cross-platform CI and CMake installation","path":".github/workflows/ci.yml"}];
+const $ = id => document.getElementById(id);
+function render() {
+  const query = $("filter").value.trim().toLowerCase();
+  const matches = areas.filter(a => [a.title,a.desc,a.id].join(" ").toLowerCase().includes(query));
+  $("catalog").replaceChildren();
+  for (const a of matches) {
+    const card = document.createElement("article");
+    const title = document.createElement("h2"); title.textContent = a.title;
+    const desc = document.createElement("p"); desc.textContent = a.desc;
+    const link = document.createElement("a"); link.href = "../" + a.path; link.textContent = "Open source / guide";
+    card.append(title,desc,link); $("catalog").append(card);
+  }
+  $("count").textContent = matches.length + " / " + areas.length + " domains";
+}
+function command() {
+  $("command").textContent = $("dialect").value === "cplus"
+    ? "python3 experimental/compiler.py cplus experimental/c-plus/answer.cplus answer.c"
+    : "python3 experimental/compiler.py csharp2 experimental/c-double-sharp/answer.csharp2 Program.cs";
+}
+$("filter").addEventListener("input",render);
+$("dialect").addEventListener("change",command);
+$("copy").addEventListener("click",async () => {
+  try { await navigator.clipboard.writeText($("command").textContent); $("status").textContent="Copied."; }
+  catch { $("status").textContent="Clipboard unavailable; select and copy the command manually."; }
+});
+render(); command();

@@ -1,0 +1,16 @@
+# CFamily Masterclass DE
+
+Einstiegsmodule (12 Bereiche); Übungen durchführen und Nachweise sammeln.
+
+- [Systemprogrammierung](system.md)
+- [Embedded-Entwicklung](embedded.md)
+- [Spieleentwicklung](game.md)
+- [Desktopentwicklung](desktop.md)
+- [Mobilentwicklung](mobile.md)
+- [KI-Entwicklung](ai.md)
+- [Backend-Entwicklung](backend.md)
+- [Netzwerkentwicklung](network.md)
+- [Sicherheitsentwicklung](security.md)
+- [Grafikentwicklung](graphics.md)
+- [Compilerentwicklung](compiler.md)
+- [DevOps-Entwicklung](devops.md)
