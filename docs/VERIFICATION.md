@@ -1,10 +1,40 @@
 # Evidence ledger — wave 2
-Baseline commit: d54f71d05a40816e9d34904e8ad451b39ff74e63, merged in 6aae2a8963c027d87b1046029c29f8803faf8ff5.
-Observed GitHub Actions run 49394878036: native Ubuntu and Windows, managed and compiler jobs successful; macOS and Apple jobs queued at inspection. No failed jobs observed. This does not certify the new commit.
-## New acceptance gates
-- 069: typed declarations, name resolution, overflow and negative tests; emitted C and C# programs must print 42 and -6.
-- 070: serialized typed IR and source-line diagnostics; Python tests must pass.
-- 080: installed relocatable CMake package and external consumer build/test on supported runners.
-- 090: DE/EN advanced compiler and SDK lessons, with real example commands. Full bilingual curriculum remains open.
-- Studio: search, bilingual lesson links, fixed compiler command templates; Node tests, browser accessibility review pending.
-New run must pass before closing runtime phases. Native debugger, full language, GPU/device, sanitizer/fuzzing and release work remain open.
+Baseline commit d54f71d05a40816e9d34904e8ad451b39ff74e63 merged in 6aae2a8963c027d87b1046029c29f8803faf8ff5. [Original run](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49394878036): native Ubuntu and Windows, managed and compiler jobs successful; macOS and Apple jobs queued at inspection.
+
+## Baseline acceptance evidence for the 49 checked phases
+| Phase IDs | Evidence |
+|---|---|
+| 001–002 | Main revision and feature branch in PR #1 |
+| 003–006, 008 | CMakeLists.txt, SDK header; successful native jobs |
+| 007, 009 | .gitignore and docs/ARCHITECTURE.md |
+| 011–015 | C example, SDK implementation, native CTest assertions; native jobs |
+| 021–024 | C++ sample, ABI integration, engineering example; native jobs |
+| 031–035 | C# project and backend smoke; managed job |
+| 043 | Host embedded simulation; native jobs |
+| 061–068 | Experimental compiler docs, Python AST implementation, output backends and unit tests; compiler and managed jobs |
+| 071–072 | SDK header and install step; native jobs |
+| 081–089 | DE/EN indices and domain starter lessons, agent contracts, AGENTS.md, SVG hero, icon and CTA files |
+| 091–094 | CI YAML job definitions (configuration only; not all jobs completed) |
+| 095–096 | Loopback and Studio syntax steps; compiler job |
+
+## New acceptance evidence
+Tested code commit: 6b21e3c70e72f88ff295d3c90875111bc0686962.
+Initial run [49395960248](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49395960248) failed before jobs because of malformed workflow text. Corrected in tested commit.
+Corrected [run 49396065200](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396065200), observed job logs:
+- [Compiler](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396065200/job/152032876127): 10 Python tests, emitted C programs built with -Werror and exact output assertions, TCP loopback, Node syntax and 3 Node tests, all passed.
+- [Managed](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396065200/job/152032875495): completed successfully, including old and typed C## compilation/output checks and backend smoke.
+- [Windows](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396065200/job/152032875927) and [Ubuntu](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396065200/job/152032876492): each 5/5 native CTests and 1/1 installed SDK consumer test, successful.
+- Native macOS and Apple queued; not credited as passed.
+- CI warns that checkout@v4 and setup-dotnet@v4 target deprecated Node.js 20; dependency pin/update audit remains open.
+
+| Phase | Result | Acceptance |
+|---|---|---|
+| 069 | VERIFIED | Typed immutable i32 declarations, both emitted programs compiled and exact output asserted |
+| 070 | VERIFIED | Typed IR and source line diagnostics exercised by Python unit tests |
+| 080 | PARTIAL | CMake package/consumer verified on Linux and Windows; macOS pending |
+| 090 | VERIFIED (artifact scope) | Four advanced DE/EN modules with commands and negative exercises; broader translation and curriculum depth still open |
+| 075–077 | PARTIAL | Search and template logic tested, browser interaction and clipboard not verified |
+| 078–079 | OPEN | Browser accessibility and native debugger not implemented |
+| 097–100 | OPEN | Dependency audit, fuzzing, device evidence and release review |
+
+52 checked, 48 open. Checked phases include configuration/documentation artifacts, not exclusively executable tests. The docs-only evidence commit points back to the exact tested code revision; no claim that its own CI completed.

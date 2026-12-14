@@ -83,8 +83,8 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 066 — Reject unsupported operators
 - [x] 067 — Check overflow and size
 - [x] 068 — Add unit tests
-- [ ] 069 — Extend grammar with typed variables
-- [ ] 070 — Implement IR and source diagnostics
+- [x] 069 — Extend grammar with typed variables
+- [x] 070 — Implement IR and source diagnostics
 
 ## Wave 8: SDK and Studio
 - [x] 071 — C SDK header
@@ -108,7 +108,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 087 — Hero SVG
 - [x] 088 — CFamily icon
 - [x] 089 — CTA SVG assets
-- [ ] 090 — Deepen bilingual masterclass
+- [x] 090 — Deepen bilingual masterclass
 
 ## Wave 10: Quality and release
 - [x] 091 — Native CI matrix
