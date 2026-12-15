@@ -38,3 +38,13 @@ Corrected [run 49396065200](https://github.com/Pierreg99/CryoPG-CFamilyLab/actio
 | 097–100 | OPEN | Dependency audit, fuzzing, device evidence and release review |
 
 52 checked, 48 open. Checked phases include configuration/documentation artifacts, not exclusively executable tests. The docs-only evidence commit points back to the exact tested code revision; no claim that its own CI completed.
+
+## Wave 3 — baseline revalidation
+PR #2 merged into 94eaaf9db582fc2b64f77330a83360e5b14043af. Push run [49396330346](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396330346) for 045f4d6ca9cf38c4b1ded65a7c6f9cb6b6e59cad passed all six jobs. macOS [native job](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396330346/job/152033818811) logs confirm 5/5 native and 1/1 SDK consumer tests. [Apple job](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49396330346/job/152033818963) logs show Objective-C and Objective-C++ each output 42. PR run 49396335836 had five successful jobs and cancelled Apple; this does not invalidate the successful push run on the same head.
+Close 010 (matrix), 041/042 (Apple examples), 080 (installed SDK package on three platforms). 56/100 checked, 44 open before new runtime gates.
+
+### New implementation gates
+016/017: c_memory_file tests zero/overflow allocation, zero initialization, binary file round-trip and EOF; all native runners must pass.
+025/026/027: cpp_native tests exception-path RAII, generic algorithms, and joined atomic threads; all native runners must pass.
+019: new Clang ASan/UBSan CI must pass. 098 remains partial even after generated tests and sanitizer success: coverage-guided fuzzing remains absent.
+No new execution claims until CI results are retrieved. 
