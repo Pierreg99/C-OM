@@ -48,3 +48,14 @@ Close 010 (matrix), 041/042 (Apple examples), 080 (installed SDK package on thre
 025/026/027: cpp_native tests exception-path RAII, generic algorithms, and joined atomic threads; all native runners must pass.
 019: new Clang ASan/UBSan CI must pass. 098 remains partial even after generated tests and sanitizer success: coverage-guided fuzzing remains absent.
 No new execution claims until CI results are retrieved. 
+
+## Wave 4 — prior code acceptance
+PR #3 remains open, head a0a1d7a946d90fb780836ba9b427a86661ba9516 at audit. [Run 49448098236](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/runs/49448098236): all seven jobs success. Linux/Windows/macOS logs each confirm seven native tests and one installed consumer; sanitizer logs confirm seven tests; compiler logs show twelve Python and three Node tests. Close 016,017,019,025,026,027. 62 checked, 38 open before new gates.
+### Wave 4 acceptance contracts
+- 028/029: ECS fixed-capacity generation IDs, stale handle rejection, component reset and deterministic movement; pass CTest and sanitizer on tested platforms.
+- 036/037: native C ABI loaded by .NET 8 on Linux; checked arithmetic and cancelled delay must pass. Windows/macOS managed ABI not verified.
+- 052/057: compile OpenCL kernel at runtime on an actual CPU OpenCL device, launch eight work items for five elements and check all five outputs. This is not GPU evidence.
+- 053/054/055/058: GLSL and HLSL compile to SPIR-V and pass spirv-val; no rendered frame or DirectX execution claimed.
+- 098: bounded real Clang libFuzzer run (2000 iterations), ASan/UBSan, arithmetic oracle and existing generated compiler tests. No comprehensive fuzz coverage claim.
+- 051/059/060 remain open pending CUDA/GPU hardware, performance measurements.
+New code is NOT_RUN until CI evidence is retrieved. No merge requested.

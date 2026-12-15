@@ -32,6 +32,9 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet run --project languages/csharp/CFamily.csproj
       - run: bash engineering/backend/smoke.sh
+      - run: cmake -S . -B managed-build -DCFAMILY_MANAGED=ON
+      - run: cmake --build managed-build --target cfamily_native
+      - run: LD_LIBRARY_PATH="$PWD/managed-build" dotnet run --project tests/managed-sdk/ManagedSmoke.csproj
       - run: |
           dotnet new console -o /tmp/csharp2 --framework net8.0
           python3 experimental/compiler.py csharp2 experimental/c-double-sharp/answer.csharp2 /tmp/csharp2/Program.cs
@@ -75,3 +78,25 @@ jobs:
       - run: cmake -S . -B build-sanitized -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCFAMILY_SANITIZE=ON
       - run: cmake --build build-sanitized --parallel 2
       - run: ctest --test-dir build-sanitized --output-on-failure
+
+      - run: clang -g -O1 -fsanitize=fuzzer,address,undefined -I sdk/include sdk/src/cfamily.c tests/fuzz_sdk.c -o /tmp/fuzz_sdk
+      - run: |
+          mkdir -p /tmp/cfamily-corpus
+          printf '12345678' > /tmp/cfamily-corpus/seed
+          /tmp/fuzz_sdk -runs=2000 -max_len=256 -seed=42 -timeout=5 /tmp/cfamily-corpus
+  graphics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools ocl-icd-opencl-dev pocl-opencl-icd
+      - run: |
+          glslangValidator -V shaders/triangle.vert -o /tmp/triangle.vert.spv
+          spirv-val /tmp/triangle.vert.spv
+          glslangValidator -V shaders/triangle.frag -o /tmp/triangle.frag.spv
+          spirv-val /tmp/triangle.frag.spv
+          glslangValidator -D -V -S frag -e main shaders/color.hlsl -o /tmp/color.spv
+          spirv-val /tmp/color.spv
+      - run: |
+          cc -std=c17 -Wall -Wextra -Werror languages/opencl/host.c -lOpenCL -o /tmp/opencl_lab
+          /tmp/opencl_lab languages/opencl/add.cl

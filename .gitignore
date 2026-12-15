@@ -11,3 +11,5 @@ sdk-install/
 backend.log
 
 build-sanitized/
+
+managed-build/

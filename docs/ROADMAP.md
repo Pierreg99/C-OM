@@ -20,10 +20,10 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 013 — Byte checksum
 - [x] 014 — Overflow tests
 - [x] 015 — Null pointer tests
-- [ ] 016 — Memory allocation module
-- [ ] 017 — File I/O module
+- [x] 016 — Memory allocation module
+- [x] 017 — File I/O module
 - [ ] 018 — Concurrency module
-- [ ] 019 — Sanitizer run
+- [x] 019 — Sanitizer run
 - [ ] 020 — C benchmark suite
 
 ## Wave 3: C++ engineering
@@ -31,9 +31,9 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 022 — C ABI integration
 - [x] 023 — Fixed-step simulation
 - [x] 024 — Linear classifier
-- [ ] 025 — RAII resource exercise
-- [ ] 026 — Generic algorithms module
-- [ ] 027 — Threading module
+- [x] 025 — RAII resource exercise
+- [x] 026 — Generic algorithms module
+- [x] 027 — Threading module
 - [ ] 028 — ECS module
 - [ ] 029 — C++ unit test expansion
 - [ ] 030 — Native performance report
