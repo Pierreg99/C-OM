@@ -12,7 +12,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 007 — Add ignore rules
 - [x] 008 — Add CTest registration
 - [x] 009 — Document architecture
-- [ ] 010 — Verify build matrix
+- [x] 010 — Verify build matrix
 
 ## Wave 2: C engineering
 - [x] 011 — C sample program
@@ -20,10 +20,10 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 013 — Byte checksum
 - [x] 014 — Overflow tests
 - [x] 015 — Null pointer tests
-- [ ] 016 — Memory allocation module
-- [ ] 017 — File I/O module
+- [x] 016 — Memory allocation module
+- [x] 017 — File I/O module
 - [ ] 018 — Concurrency module
-- [ ] 019 — Sanitizer run
+- [x] 019 — Sanitizer run
 - [ ] 020 — C benchmark suite
 
 ## Wave 3: C++ engineering
@@ -31,9 +31,9 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 022 — C ABI integration
 - [x] 023 — Fixed-step simulation
 - [x] 024 — Linear classifier
-- [ ] 025 — RAII resource exercise
-- [ ] 026 — Generic algorithms module
-- [ ] 027 — Threading module
+- [x] 025 — RAII resource exercise
+- [x] 026 — Generic algorithms module
+- [x] 027 — Threading module
 - [ ] 028 — ECS module
 - [ ] 029 — C++ unit test expansion
 - [ ] 030 — Native performance report
@@ -51,8 +51,8 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 040 — Managed test coverage
 
 ## Wave 5: Platform and embedded
-- [ ] 041 — Objective-C example
-- [ ] 042 — Objective-C++ example
+- [x] 041 — Objective-C example
+- [x] 042 — Objective-C++ example
 - [x] 043 — Embedded tick simulation
 - [ ] 044 — C++/CLI sample
 - [ ] 045 — D sample
@@ -96,7 +96,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [ ] 077 — Copy interaction
 - [ ] 078 — Browser accessibility tests
 - [ ] 079 — Native debugger integration
-- [ ] 080 — SDK packaging
+- [x] 080 — SDK packaging
 
 ## Wave 9: Documentation and agents
 - [x] 081 — DE module index

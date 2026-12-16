@@ -9,3 +9,7 @@ __pycache__/
 consumer-build/
 sdk-install/
 backend.log
+
+build-sanitized/
+
+managed-build/

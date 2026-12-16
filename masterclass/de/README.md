@@ -18,3 +18,7 @@ Einstiegsmodule (12 Bereiche); Übungen durchführen und Nachweise sammeln.
 ## Vertiefung
 - [Compiler II](compiler-v2.md)
 - [SDK II](sdk-v2.md)
+
+- [Native Engineering III](native-v3.md)
+
+- [Interop & Graphics IV](interop-v4.md)
