@@ -13,3 +13,5 @@ backend.log
 build-sanitized/
 
 managed-build/
+
+build-benchmark/

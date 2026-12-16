@@ -45,4 +45,4 @@ Owner: designated maintainer / scoped specialist role. Acceptance: Dependency au
 - [ ] 099 — Collect all test/device evidence
 - [ ] 100 — Review and release
 ## Next bounded wave
-A: 018 and 020 first; record reproducible commands, test logs and machine metadata. 030 consumes benchmark results; 040 expands managed tests. No invented performance numbers. Handoff: [HANDOFF.md](HANDOFF.md).
+A: 018/020 implemented on the Wave 05 feature branch, CI pending; 030 consumes measured release benchmark logs. 040 expands managed tests after these gates. See [benchmark protocol](BENCHMARK.md). No invented performance numbers. Handoff: [HANDOFF.md](HANDOFF.md).

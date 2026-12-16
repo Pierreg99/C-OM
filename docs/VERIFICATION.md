@@ -63,3 +63,10 @@ New code is NOT_RUN until CI evidence is retrieved. No merge requested.
 ## Wave 04 completion — documentation cockpit audit
 Tested code `fc5de72015025e327f9a86382e70f863080d7783`; merged baseline `aee006eb7193b64bcbe868b2cc609ccaea42c611`. [Run 49448381618](https://github.com/Pierreg99/C-OM/actions/runs/49448381618) all 8 jobs passed. Logs confirmed 9/9 native/SDK per OS, 8/8 sanitizer, 12 Python, 3 Node; managed ABI and cancellation message; 3 shader SPIR-V validation commands; OpenCL CPU 5/5 values; libFuzzer completed 2000 runs (cov 31, ft 37).
 Close 028/029 (ECS and native test expansion), 036/037 (Linux managed ABI/cancellation scope), 052/057 (CPU OpenCL), 053/054/055/058 (shader compile/validation), 098 (bounded native sanitizer/fuzzer scope). 73 checked, 27 open. No device or exhaustive fuzzing claim. [Progress](PROGRESS.md).
+
+## Wave 05 implementation — baseline and gates
+Main `62aa235a64e8d05757f0bda78f66dcdcc8f13be1`: [run 49866338154](https://github.com/Pierreg99/C-OM/actions/runs/49866338154) all eight jobs success. PR #4 run 49866023454 had macOS cancelled; its log returned BlobNotFound, so cancellation root cause is unknown. Later main macOS passed.
+018: four C17 workers using POSIX or Win32 mutex/thread APIs, joined, exactly 40,000 synchronized increments; require all three native CI runners and sanitizer.
+020: bounded checked-add benchmark, five samples plus warmup, validated checksums, monotonic timer; require native and sanitizer CTest.
+030: release benchmark measurement with OS/CPU/toolchain metadata; require actual log and documented timing/limitations.
+040: deferred to next wave. 73/100 remain accepted until Wave 05 execution evidence. Historical tests retained; no merge requested.

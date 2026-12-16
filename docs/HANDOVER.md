@@ -16,3 +16,6 @@ Record exact SHA and failing job, preserve logs, reproduce on an isolated branch
 [Progress](PROGRESS.md) and [Plan](PLAN.md) describe all open gates. GPU hardware, mobile targets, rendering, native debugger and distribution remain unverified; no automatic production service exists.
 ## Maintenance cycle
 When evidence changes, update the roadmap checkboxes, progress snapshot, README summary and progress CTA together. Archive evidence with run and job links; do not overwrite historical results. Review license and dependency pins before release.
+
+## Wave 05 operations
+C concurrency and benchmark targets are registered with CTest. For release timing use [benchmark protocol](BENCHMARK.md). Do not compare sanitizer/debug timings to release data. On failure check thread creation/join, mutex operations and checksum before timing analysis.

@@ -22,3 +22,5 @@ Starter learning modules (12 tracks); complete the exercises and collect evidenc
 - [Native Engineering III](native-v3.md)
 
 - [Interop & Graphics IV](interop-v4.md)
+
+- [Native Engineering V](native-v5.md)

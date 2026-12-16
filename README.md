@@ -53,6 +53,9 @@
 
 C+ and C## are project-defined educational dialects, not official language standards. Hardware, specialist toolchains and production integration are not verified. See GitHub Actions for actual test status.
 
+## Native Wave 05 / Native Grundlagen
+[C concurrency](engineering/concurrency.c) · [Benchmark protocol](docs/BENCHMARK.md). New gates remain pending until CI and measured evidence are recorded.
+
 ## Maintenance / Betrieb
 [Development plan](docs/PLAN.md) · [Task handoff](docs/HANDOFF.md) · [Operational handover](docs/HANDOVER.md) · [Evidence ledger](docs/VERIFICATION.md). No automatic execution or deployment is triggered by documentation links.
 
