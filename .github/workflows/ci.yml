@@ -110,7 +110,7 @@ jobs:
           /tmp/opencl_lab languages/opencl/add.cl
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

@@ -88,3 +88,5 @@ Linux: 10/10 CTest + 1/1 consumer; ASan/UBSan 10/10 and 2000 fuzz runs; compiler
 
 ## Wave 06 baseline revalidation
 PR #5 merged to `bcd59d62adabf856692906197143c32398af3b8a`. [Run 49884074553](https://github.com/Pierreg99/C-OM/actions/runs/49884074553) ultimately passed all 8 jobs. [Windows](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120), [macOS](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161971), [Linux](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161782) each passed 10 CTests including c_concurrency and c_native_bench plus installed SDK consumer. [Sanitizers](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161464) 10/10 and 2000 fuzz runs. Close 018 and 020: 76 checked, 24 open. New acceptance contracts in [Wave 06](WAVE06.md); no execution credited yet.
+
+Wave 06 initial browser job [153849388632](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388632) failed at dependency installation on Ubuntu 26.04. Pin only browser runner to Ubuntu 24.04; no browser test credit until new evidence.
