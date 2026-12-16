@@ -11,19 +11,23 @@ function render() {
     const desc = document.createElement("p"); desc.textContent = a.desc;
     const link = document.createElement("a"); link.href = "../" + a.path; link.textContent = "Open source / guide";
     const lesson = document.createElement("a"); lesson.href = StudioModel.lesson(a.id,$("lesson-language").value); lesson.textContent = " · Masterclass";
+    link.setAttribute("aria-label", "Open source: " + a.title);
+    lesson.setAttribute("aria-label", "Masterclass: " + a.title);
     card.append(title,desc,link,lesson); $("catalog").append(card);
   }
   $("count").textContent = matches.length + " / " + areas.length + " domains";
+  $("empty").hidden = matches.length !== 0;
 }
 function command() {
   $("command").textContent = StudioModel.command($("dialect").value,$("sample").value);
 }
 $("filter").addEventListener("input",render);
+$("clear").addEventListener("click",() => { $("filter").value = ""; render(); $("filter").focus(); });
 $("dialect").addEventListener("change",command);
 $("sample").addEventListener("change",command);
 $("lesson-language").addEventListener("change",render);
 $("copy").addEventListener("click",async () => {
   try { await navigator.clipboard.writeText($("command").textContent); $("status").textContent="Copied."; }
-  catch { $("status").textContent="Clipboard unavailable; select and copy the command manually."; }
+  catch { const range = document.createRange(); range.selectNodeContents($("command")); const selection = window.getSelection(); if (selection) { selection.removeAllRanges(); selection.addRange(range); } $("command").focus(); $("status").textContent="Clipboard unavailable; select and copy the command manually."; }
 });
 render(); command();

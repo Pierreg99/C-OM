@@ -24,3 +24,5 @@ Starter learning modules (12 tracks); complete the exercises and collect evidenc
 - [Interop & Graphics IV](interop-v4.md)
 
 - [Native Engineering V](native-v5.md)
+
+- [Managed SDK & Studio VI](managed-studio-v6.md)

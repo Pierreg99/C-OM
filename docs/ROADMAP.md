@@ -22,9 +22,9 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 015 — Null pointer tests
 - [x] 016 — Memory allocation module
 - [x] 017 — File I/O module
-- [ ] 018 — Concurrency module
+- [x] 018 — Concurrency module
 - [x] 019 — Sanitizer run
-- [ ] 020 — C benchmark suite
+- [x] 020 — C benchmark suite
 
 ## Wave 3: C++ engineering
 - [x] 021 — C++ sample
@@ -48,7 +48,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 037 — Async cancellation exercise
 - [ ] 038 — Desktop client
 - [ ] 039 — MAUI mobile client
-- [ ] 040 — Managed test coverage
+- [x] 040 — Managed test coverage
 
 ## Wave 5: Platform and embedded
 - [x] 041 — Objective-C example

@@ -24,3 +24,5 @@ Einstiegsmodule (12 Bereiche); Übungen durchführen und Nachweise sammeln.
 - [Interop & Graphics IV](interop-v4.md)
 
 - [Native Engineering V](native-v5.md)
+
+- [Managed SDK & Studio VI](managed-studio-v6.md)

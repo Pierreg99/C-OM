@@ -85,3 +85,13 @@ Tested code `979528b4d778101613da890504ecbbb7bee834cb`, [run 49884074553](https:
 | native (windows-latest) | in_progress | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120) |
 Linux: 10/10 CTest + 1/1 consumer; ASan/UBSan 10/10 and 2000 fuzz runs; compiler 12 Python + 3 Node. Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open.
 030: close native performance report on observed Release measurement, see [BENCHMARK.md](BENCHMARK.md). 74/100 accepted, 26 open. The documentation-only follow-up commit has not itself been tested yet.
+
+## Wave 06 baseline revalidation
+PR #5 merged to `bcd59d62adabf856692906197143c32398af3b8a`. [Run 49884074553](https://github.com/Pierreg99/C-OM/actions/runs/49884074553) ultimately passed all 8 jobs. [Windows](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120), [macOS](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161971), [Linux](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161782) each passed 10 CTests including c_concurrency and c_native_bench plus installed SDK consumer. [Sanitizers](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161464) 10/10 and 2000 fuzz runs. Close 018 and 020: 76 checked, 24 open. New acceptance contracts in [Wave 06](WAVE06.md); no execution credited yet.
+
+Wave 06 initial browser job [153849388632](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388632) failed at dependency installation on Ubuntu 26.04. Pin only browser runner to Ubuntu 24.04; no browser test credit until new evidence.
+
+## Wave 06 observed acceptance
+040: [managed job](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388677) confirms 168 oracle cases and old smoke at 4581aedb747c9d91acf42b984c6b34c5999ea5a1; managed source unchanged by browser runner fix. No line coverage claim. Browser job completed without verified four-test success; keep gates open. Corrected run https://github.com/Pierreg99/C-OM/actions/runs/49918332356: 6/9 successful at inspection. 77 checked, 23 open. Docs-only evidence commit not independently tested yet.
+
+Corrected browser run 49918332356 executed Chromium: 3/4 tests passed. Catalog links passed before the search assertion; the query compiler legitimately matches the Security Engineering description as well as Compiler Engineering. Fix the test expectation to assert both exact headings, not change search semantics. Clipboard success, simulated denial, and 390px/keyboard checks passed. Full browser gate awaits rerun.
