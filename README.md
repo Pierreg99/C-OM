@@ -1,14 +1,30 @@
-<p align="center"><img src="assets/banners/hero.svg" alt="CryoPG CFamilyLab" width="100%"></p>
+<p align="center"><img src="assets/banners/hero.svg" alt="C-OM — CFamilyLab engineering laboratory" width="100%"></p>
+
+# C-OM / CryoPG CFamilyLab
+[![CFamily CI](https://github.com/Pierreg99/C-OM/actions/workflows/ci.yml/badge.svg)](https://github.com/Pierreg99/C-OM/actions/workflows/ci.yml)
 
 <p align="center">
-<a href="docs/QUICKSTART.md"><img src="assets/cta/start.svg" alt="Quickstart"></a>
-<a href="masterclass/de/README.md"><img src="assets/cta/de.svg" alt="Masterclass DE"></a>
-<a href="masterclass/en/README.md"><img src="assets/cta/en.svg" alt="Masterclass EN"></a>
-<a href="docs/ROADMAP.md"><img src="assets/cta/roadmap.svg" alt="100-phase roadmap"></a>
+<a href="docs/QUICKSTART.md"><img src="assets/cta/start.svg" alt="START — Einstieg / Quickstart" width="228"></a>
+<a href="docs/ROADMAP.md"><img src="assets/cta/roadmap.svg" alt="ROADMAP — 100 Phasen / phases" width="228"></a>
+<a href="docs/PLAN.md"><img src="assets/cta/plan.svg" alt="PLAN — Prioritäten / priorities" width="228"></a>
 </p>
 
-# CryoPG CFamilyLab
-[![CFamily CI](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/workflows/ci.yml/badge.svg)](https://github.com/Pierreg99/CryoPG-CFamilyLab/actions/workflows/ci.yml)
+<p align="center">
+<a href="docs/PROGRESS.md"><img src="assets/cta/progress.svg" alt="PROGRESS — 73 / 100 · Wave 04" width="228"></a>
+<a href="docs/VERIFICATION.md"><img src="assets/cta/evidence.svg" alt="EVIDENCE — CI / Prüfnachweise" width="228"></a>
+<a href="docs/HANDOFF.md"><img src="assets/cta/handoff.svg" alt="HANDOFF — Nächster Auftrag / task" width="228"></a>
+</p>
+
+<p align="center">
+<a href="docs/HANDOVER.md"><img src="assets/cta/handover.svg" alt="HANDOVER — Betrieb / maintenance" width="228"></a>
+<a href="masterclass/de/README.md"><img src="assets/cta/de.svg" alt="MASTERCLASS DE — Lernen / Deutsch" width="228"></a>
+<a href="masterclass/en/README.md"><img src="assets/cta/en.svg" alt="MASTERCLASS EN — Learn / English" width="228"></a>
+</p>
+
+**Text navigation / Textnavigation:** [START](docs/QUICKSTART.md) · [ROADMAP](docs/ROADMAP.md) · [PLAN](docs/PLAN.md) · [PROGRESS](docs/PROGRESS.md) · [EVIDENCE](docs/VERIFICATION.md) · [HANDOFF](docs/HANDOFF.md) · [HANDOVER](docs/HANDOVER.md) · [MASTERCLASS DE](masterclass/de/README.md) · [MASTERCLASS EN](masterclass/en/README.md)
+
+## Progress / Fortschritt
+**73/100 scoped roadmap gates accepted · 27 open** — snapshot of Wave 04, tested code `fc5de720`, [8/8 CI jobs passed](https://github.com/Pierreg99/C-OM/actions/runs/49448381618). Includes documentation and configuration gates, not just runtime tests. The snapshot is static, not live. [Full progress and limits](docs/PROGRESS.md).
 
 **DE:** Ein offenes Entwicklungslabor für C, C++, C#, verwandte Sprachen, native SDKs und experimentelle Compiler. Startversion mit Lernbeispielen; kein fertiges Produktions-SDK oder vollständiges IDE-System.
 
@@ -19,14 +35,14 @@
 |---|---|---|
 | System Engineering | [Open](sdk/src/cfamily.c) | C SDK, checked arithmetic and CMake |
 | Embedded Engineering | [Open](languages/embedded-c/main.c) | Host tick/LED simulation (no real hardware) |
-| Game Engineering | [Open](engineering/examples.cpp) | Fixed-step motion and collision example |
+| Game Engineering | [Open](engineering/ecs/world.hpp) | Fixed-capacity generational ECS and movement system |
 | Desktop Engineering | [Open](studios/index.html) | Offline browser-based Studio; no native desktop shell |
 | Mobile Engineering | [Open](sdk/include/cfamily.h) | Portable C ABI; Android/iOS device integration planned |
 | AI Engineering | [Open](engineering/examples.cpp) | Tiny linear classifier inference and CUDA smoke example |
 | Backend Engineering | [Open](engineering/backend/Program.cs) | ASP.NET health and checked-add API |
 | Network Engineering | [Open](engineering/network/loopback.py) | Loopback TCP request/reply with timeout |
-| Security Engineering | [Open](tests/test_compiler.py) | Bounds and overflow checks; negative compiler tests |
-| Graphics Engineering | [Open](shaders/triangle.vert) | GLSL triangle and HLSL pixel shader |
+| Security Engineering | [Open](tests/fuzz_sdk.c) | ASan/UBSan and bounded native libFuzzer checks |
+| Graphics Engineering | [Open](languages/opencl/host.c) | OpenCL CPU execution and GLSL/HLSL SPIR-V validation |
 | Compiler Engineering | [Open](experimental/compiler.py) | Bounded C+ and C## transpiler |
 | DevOps Engineering | [Open](.github/workflows/ci.yml) | Cross-platform CI and CMake installation |
 ## Languages and research
@@ -36,3 +52,11 @@
 [Build and run](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Studio source](studios/index.html) (open locally) · [Agent profiles](agents/README.md) · [100 phases](docs/ROADMAP.md)
 
 C+ and C## are project-defined educational dialects, not official language standards. Hardware, specialist toolchains and production integration are not verified. See GitHub Actions for actual test status.
+
+## Maintenance / Betrieb
+[Development plan](docs/PLAN.md) · [Task handoff](docs/HANDOFF.md) · [Operational handover](docs/HANDOVER.md) · [Evidence ledger](docs/VERIFICATION.md). No automatic execution or deployment is triggered by documentation links.
+
+## License / Lizenz
+No license is asserted here. Check repository licensing before redistribution; public visibility alone is not a license.
+
+[Documentation audit](docs/README-AUDIT.md)

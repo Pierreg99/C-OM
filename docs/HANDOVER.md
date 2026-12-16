@@ -1,0 +1,18 @@
+# Handover / Betriebsübergabe
+Maintainer responsibility: repository owner or designated reviewer. Source baseline: `aee006eb7193b64bcbe868b2cc609ccaea42c611`; last tested source: `fc5de72015025e327f9a86382e70f863080d7783`. Review documentation PR before merging. See [handoff](HANDOFF.md) for the next scoped engineering task.
+## Runbook / Betrieb
+Prerequisites and optional toolchains: [Quickstart](QUICKSTART.md).
+```sh
+cmake -S . -B build
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
+python3 -m unittest discover -s tests -p 'test_*.py'
+node --test tests/studio.test.cjs
+```
+For Linux managed ABI, graphics and sanitizers use the reproducible steps in the [CI workflow](../.github/workflows/ci.yml). Open Studio locally; it does not execute programs.
+## Recovery / Wiederherstellung
+Record exact SHA and failing job, preserve logs, reproduce on an isolated branch, revert only the faulty commit if necessary, rerun affected tests and full regression. Do not force-push or merge without review.
+## Known gaps / Bekannte Grenzen
+[Progress](PROGRESS.md) and [Plan](PLAN.md) describe all open gates. GPU hardware, mobile targets, rendering, native debugger and distribution remain unverified; no automatic production service exists.
+## Maintenance cycle
+When evidence changes, update the roadmap checkboxes, progress snapshot, README summary and progress CTA together. Archive evidence with run and job links; do not overwrite historical results. Review license and dependency pins before release.

@@ -1,6 +1,6 @@
 # 100 prioritized phases
 
-Ten ordered waves; dependencies flow from core build to release. Implemented files are not proof of successful execution. Mark phases complete only after their acceptance evidence is observed. Checked phases have baseline artifact or CI evidence (see [verification ledger](VERIFICATION.md)); new runtime changes remain open pending their own CI. A checked configuration phase does not imply hardware support. GPU/device, production IDE and release gates are explicitly open.
+Ten ordered waves; dependencies flow from core build to release. Implemented files are not proof of successful execution. Mark phases complete only after their acceptance evidence is observed. Checked phases have baseline artifact or CI evidence (see [verification ledger](VERIFICATION.md)); new runtime changes remain open pending their own CI. A checked configuration phase does not imply hardware support. GPU/device, production IDE and release gates are explicitly open. See [Progress](PROGRESS.md) for the dated snapshot and [Plan](PLAN.md) for the remaining dependencies.
 
 ## Wave 1: Repository and baseline
 - [x] 001 — Pin main revision
@@ -34,8 +34,8 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 025 — RAII resource exercise
 - [x] 026 — Generic algorithms module
 - [x] 027 — Threading module
-- [ ] 028 — ECS module
-- [ ] 029 — C++ unit test expansion
+- [x] 028 — ECS module
+- [x] 029 — C++ unit test expansion
 - [ ] 030 — Native performance report
 
 ## Wave 4: C# engineering
@@ -44,8 +44,8 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 033 — ASP.NET health endpoint
 - [x] 034 — Checked-add API
 - [x] 035 — HTTP smoke script
-- [ ] 036 — Managed SDK bindings
-- [ ] 037 — Async cancellation exercise
+- [x] 036 — Managed SDK bindings
+- [x] 037 — Async cancellation exercise
 - [ ] 038 — Desktop client
 - [ ] 039 — MAUI mobile client
 - [ ] 040 — Managed test coverage
@@ -64,13 +64,13 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 
 ## Wave 6: GPU and graphics
 - [ ] 051 — CUDA kernel
-- [ ] 052 — OpenCL kernel
-- [ ] 053 — GLSL vertex shader
-- [ ] 054 — GLSL fragment shader
-- [ ] 055 — HLSL pixel shader
+- [x] 052 — OpenCL kernel
+- [x] 053 — GLSL vertex shader
+- [x] 054 — GLSL fragment shader
+- [x] 055 — HLSL pixel shader
 - [ ] 056 — Cg research track
-- [ ] 057 — OpenCL host launcher
-- [ ] 058 — Shader validation CI
+- [x] 057 — OpenCL host launcher
+- [x] 058 — Shader validation CI
 - [ ] 059 — CUDA device run
 - [ ] 060 — GPU performance evidence
 
@@ -118,6 +118,6 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 095 — Loopback smoke
 - [x] 096 — Browser syntax check
 - [ ] 097 — Dependency pin audit
-- [ ] 098 — Sanitizers and fuzzing
+- [x] 098 — Sanitizers and fuzzing
 - [ ] 099 — Collect all test/device evidence
 - [ ] 100 — Review and release
