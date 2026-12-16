@@ -45,7 +45,8 @@ test("catalog, language links and search recovery",async()=>{
       }
     }
     await page.locator("#filter").fill("compiler");
-    assert.equal(await page.locator("#count").textContent(),"1 / 12 domains");
+    assert.equal(await page.locator("#count").textContent(),"2 / 12 domains");
+    assert.deepEqual((await page.locator("#catalog article h2").allTextContents()).sort(),["Compiler Engineering","Security Engineering"]);
     await page.locator("#filter").fill("no-domain-42");
     assert.equal(await page.locator("#catalog article").count(),0);
     assert.ok(await page.locator("#empty").isVisible());

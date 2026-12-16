@@ -93,3 +93,5 @@ Wave 06 initial browser job [153849388632](https://github.com/Pierreg99/C-OM/act
 
 ## Wave 06 observed acceptance
 040: [managed job](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388677) confirms 168 oracle cases and old smoke at 4581aedb747c9d91acf42b984c6b34c5999ea5a1; managed source unchanged by browser runner fix. No line coverage claim. Browser job completed without verified four-test success; keep gates open. Corrected run https://github.com/Pierreg99/C-OM/actions/runs/49918332356: 6/9 successful at inspection. 77 checked, 23 open. Docs-only evidence commit not independently tested yet.
+
+Corrected browser run 49918332356 executed Chromium: 3/4 tests passed. Catalog links passed before the search assertion; the query compiler legitimately matches the Security Engineering description as well as Compiler Engineering. Fix the test expectation to assert both exact headings, not change search semantics. Clipboard success, simulated denial, and 390px/keyboard checks passed. Full browser gate awaits rerun.

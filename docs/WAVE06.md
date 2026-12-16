@@ -9,3 +9,5 @@ Initial run 49918175476, job 153849388632 failed before browser execution: Playw
 
 ## Evidence snapshot
 Managed 168/168 passed in [job 153849388677](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388677). Browser job completed without verified four-test success; keep gates open. Corrected [run](https://github.com/Pierreg99/C-OM/actions/runs/49918332356): 6/9 successful at inspection.
+
+Chromium ran 3/4 successfully after the OS fix; the search test expected one result instead of two. Corrected assertion verifies both matching headings. Full revalidation pending.
