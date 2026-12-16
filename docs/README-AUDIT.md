@@ -4,3 +4,5 @@ Source revision: `aee006eb7193b64bcbe868b2cc609ccaea42c611`. Scope: documentatio
 Wave 05: new benchmark and concurrency links point to files added in the same patch. Progress CTA remains at the last accepted 73/100 until tests pass. No browser rendering claim.
 
 Wave 05 evidence update: README, progress CTA, roadmap, progress and plan synchronized at 74/100; 26 open. New docs references BENCHMARK.md and existing files. Visual rendering not run.
+
+Wave 06 baseline: 76/100, 24 open; progress CTA synchronized. New README targets are included in patch. Studio browser tests are not GitHub README rendering checks.

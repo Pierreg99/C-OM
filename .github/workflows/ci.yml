@@ -108,3 +108,15 @@ jobs:
       - run: |
           cc -std=c17 -Wall -Wextra -Werror languages/opencl/host.c -lOpenCL -o /tmp/opencl_lab
           /tmp/opencl_lab languages/opencl/add.cl
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/c-om-browser" --no-save --ignore-scripts --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/c-om-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Execute real Chromium Studio E2E
+        run: NODE_PATH="$RUNNER_TEMP/c-om-browser/node_modules" node --test tests/browser/studio.e2e.cjs

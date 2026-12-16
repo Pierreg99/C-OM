@@ -21,3 +21,6 @@ When evidence changes, update the roadmap checkboxes, progress snapshot, README 
 C concurrency and benchmark targets are registered with CTest. For release timing use [benchmark protocol](BENCHMARK.md). Do not compare sanitizer/debug timings to release data. On failure check thread creation/join, mutex operations and checksum before timing analysis.
 
 Wave 05 observed: [run](https://github.com/Pierreg99/C-OM/actions/runs/49884074553), 5/8 successful jobs at inspection. Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open. Maintain benchmark results as dated measurements; do not overwrite historical values. Next: [handoff](HANDOFF.md).
+
+## Wave 06 operations
+[Wave 06 scope and commands](WAVE06.md). Wave 05 platform gates 018/020 accepted via [full CI](https://github.com/Pierreg99/C-OM/actions/runs/49884074553). Managed checksum is FNV-1a, not cryptographic. Browser tests use local loopback only; package/browser installation requires ordinary public dependencies, no paid provider. Keep all existing tests.

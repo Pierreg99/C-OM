@@ -1,0 +1,5 @@
+# Wave 06 — Managed SDK and Studio
+Two development packages. Managed Linux .NET 8 native ABI: existing six smoke checks plus 162 arithmetic boundary combinations, five checksum vectors and one null guard (168 additional cases). This is scoped behavioral test expansion, not measured line coverage; Windows/macOS managed ABI remains unverified. FNV-1a is not cryptographic.
+Studio: accessible skip link, clear/search empty state, unique link labels, command focus and clipboard fallback. Real Chromium tests cover 12 cards, DE/EN links, search, both dialects and samples, actual clipboard and simulated denial, 390px viewport, labels and keyboard focus. Not full WCAG compliance or GitHub README rendering. Native debugger and desktop/mobile packages remain open.
+## Reproduce
+Use existing managed CI commands. For browser tests, install playwright@1.58.2 into a temporary directory, install Chromium, set NODE_PATH to that directory's node_modules, run node --test tests/browser/studio.e2e.cjs. See [CI](../.github/workflows/ci.yml). New gates NOT_RUN until CI results.
