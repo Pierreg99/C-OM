@@ -16,3 +16,8 @@ Record exact SHA and failing job, preserve logs, reproduce on an isolated branch
 [Progress](PROGRESS.md) and [Plan](PLAN.md) describe all open gates. GPU hardware, mobile targets, rendering, native debugger and distribution remain unverified; no automatic production service exists.
 ## Maintenance cycle
 When evidence changes, update the roadmap checkboxes, progress snapshot, README summary and progress CTA together. Archive evidence with run and job links; do not overwrite historical results. Review license and dependency pins before release.
+
+## Wave 05 operations
+C concurrency and benchmark targets are registered with CTest. For release timing use [benchmark protocol](BENCHMARK.md). Do not compare sanitizer/debug timings to release data. On failure check thread creation/join, mutex operations and checksum before timing analysis.
+
+Wave 05 observed: [run](https://github.com/Pierreg99/C-OM/actions/runs/49884074553), 5/8 successful jobs at inspection. Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open. Maintain benchmark results as dated measurements; do not overwrite historical values. Next: [handoff](HANDOFF.md).

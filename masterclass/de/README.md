@@ -22,3 +22,5 @@ Einstiegsmodule (12 Bereiche); Übungen durchführen und Nachweise sammeln.
 - [Native Engineering III](native-v3.md)
 
 - [Interop & Graphics IV](interop-v4.md)
+
+- [Native Engineering V](native-v5.md)

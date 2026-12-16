@@ -63,3 +63,25 @@ New code is NOT_RUN until CI evidence is retrieved. No merge requested.
 ## Wave 04 completion — documentation cockpit audit
 Tested code `fc5de72015025e327f9a86382e70f863080d7783`; merged baseline `aee006eb7193b64bcbe868b2cc609ccaea42c611`. [Run 49448381618](https://github.com/Pierreg99/C-OM/actions/runs/49448381618) all 8 jobs passed. Logs confirmed 9/9 native/SDK per OS, 8/8 sanitizer, 12 Python, 3 Node; managed ABI and cancellation message; 3 shader SPIR-V validation commands; OpenCL CPU 5/5 values; libFuzzer completed 2000 runs (cov 31, ft 37).
 Close 028/029 (ECS and native test expansion), 036/037 (Linux managed ABI/cancellation scope), 052/057 (CPU OpenCL), 053/054/055/058 (shader compile/validation), 098 (bounded native sanitizer/fuzzer scope). 73 checked, 27 open. No device or exhaustive fuzzing claim. [Progress](PROGRESS.md).
+
+## Wave 05 implementation — baseline and gates
+Main `62aa235a64e8d05757f0bda78f66dcdcc8f13be1`: [run 49866338154](https://github.com/Pierreg99/C-OM/actions/runs/49866338154) all eight jobs success. PR #4 run 49866023454 had macOS cancelled; its log returned BlobNotFound, so cancellation root cause is unknown. Later main macOS passed.
+018: four C17 workers using POSIX or Win32 mutex/thread APIs, joined, exactly 40,000 synchronized increments; require all three native CI runners and sanitizer.
+020: bounded checked-add benchmark, five samples plus warmup, validated checksums, monotonic timer; require native and sanitizer CTest.
+030: release benchmark measurement with OS/CPU/toolchain metadata; require actual log and documented timing/limitations.
+040: deferred to next wave. 73/100 remain accepted until Wave 05 execution evidence. Historical tests retained; no merge requested.
+
+## Wave 05 observed evidence
+Tested code `979528b4d778101613da890504ecbbb7bee834cb`, [run 49884074553](https://github.com/Pierreg99/C-OM/actions/runs/49884074553). 5/8 jobs successful at snapshot.
+| Job | Status | Source |
+|---|---|---|
+| compiler | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727160764) |
+| managed | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161463) |
+| sanitizers | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161464) |
+| graphics | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161695) |
+| native (ubuntu-latest) | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161782) |
+| apple | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161878) |
+| native (macos-latest) | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161971) |
+| native (windows-latest) | in_progress | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120) |
+Linux: 10/10 CTest + 1/1 consumer; ASan/UBSan 10/10 and 2000 fuzz runs; compiler 12 Python + 3 Node. Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open.
+030: close native performance report on observed Release measurement, see [BENCHMARK.md](BENCHMARK.md). 74/100 accepted, 26 open. The documentation-only follow-up commit has not itself been tested yet.

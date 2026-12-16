@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-<a href="docs/PROGRESS.md"><img src="assets/cta/progress.svg" alt="PROGRESS — 73 / 100 · Wave 04" width="228"></a>
+<a href="docs/PROGRESS.md"><img src="assets/cta/progress.svg" alt="PROGRESS — 74 / 100 · Wave 05" width="228"></a>
 <a href="docs/VERIFICATION.md"><img src="assets/cta/evidence.svg" alt="EVIDENCE — CI / Prüfnachweise" width="228"></a>
 <a href="docs/HANDOFF.md"><img src="assets/cta/handoff.svg" alt="HANDOFF — Nächster Auftrag / task" width="228"></a>
 </p>
@@ -24,7 +24,7 @@
 **Text navigation / Textnavigation:** [START](docs/QUICKSTART.md) · [ROADMAP](docs/ROADMAP.md) · [PLAN](docs/PLAN.md) · [PROGRESS](docs/PROGRESS.md) · [EVIDENCE](docs/VERIFICATION.md) · [HANDOFF](docs/HANDOFF.md) · [HANDOVER](docs/HANDOVER.md) · [MASTERCLASS DE](masterclass/de/README.md) · [MASTERCLASS EN](masterclass/en/README.md)
 
 ## Progress / Fortschritt
-**73/100 scoped roadmap gates accepted · 27 open** — snapshot of Wave 04, tested code `fc5de720`, [8/8 CI jobs passed](https://github.com/Pierreg99/C-OM/actions/runs/49448381618). Includes documentation and configuration gates, not just runtime tests. The snapshot is static, not live. [Full progress and limits](docs/PROGRESS.md).
+**74/100 scoped roadmap gates accepted · 26 open** — Wave 05 snapshot, tested code `979528b4`, [5/8 CI jobs passed at inspection](https://github.com/Pierreg99/C-OM/actions/runs/49884074553). Includes documentation and configuration gates, not just runtime tests. The snapshot is static, not live. [Full progress and limits](docs/PROGRESS.md).
 
 **DE:** Ein offenes Entwicklungslabor für C, C++, C#, verwandte Sprachen, native SDKs und experimentelle Compiler. Startversion mit Lernbeispielen; kein fertiges Produktions-SDK oder vollständiges IDE-System.
 
@@ -52,6 +52,9 @@
 [Build and run](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Studio source](studios/index.html) (open locally) · [Agent profiles](agents/README.md) · [100 phases](docs/ROADMAP.md)
 
 C+ and C## are project-defined educational dialects, not official language standards. Hardware, specialist toolchains and production integration are not verified. See GitHub Actions for actual test status.
+
+## Native Wave 05 / Native Grundlagen
+[C concurrency](engineering/concurrency.c) · [Benchmark protocol](docs/BENCHMARK.md). Measured benchmark report: 1.624 ns/op median (Linux Release, five samples). Cross-platform concurrency and benchmark acceptance pending.
 
 ## Maintenance / Betrieb
 [Development plan](docs/PLAN.md) · [Task handoff](docs/HANDOFF.md) · [Operational handover](docs/HANDOVER.md) · [Evidence ledger](docs/VERIFICATION.md). No automatic execution or deployment is triggered by documentation links.

@@ -22,6 +22,14 @@ jobs:
       - run: cmake -S tests/sdk-consumer -B consumer-build "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/sdk-install"
       - run: cmake --build consumer-build --config Debug
       - run: ctest --test-dir consumer-build -C Debug --output-on-failure
+      - name: Native Release benchmark evidence
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          uname -smr
+          lscpu | grep -E '^Architecture:|^CPU\(s\):|^Model name:'
+          cmake -S . -B build-benchmark -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-benchmark --target c_native_bench --parallel 2
+          ./build-benchmark/c_native_bench
   managed:
     runs-on: ubuntu-latest
     timeout-minutes: 15
