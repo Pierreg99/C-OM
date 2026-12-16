@@ -24,3 +24,5 @@ Wave 05 observed: [run](https://github.com/Pierreg99/C-OM/actions/runs/498840745
 
 ## Wave 06 operations
 [Wave 06 scope and commands](WAVE06.md). Wave 05 platform gates 018/020 accepted via [full CI](https://github.com/Pierreg99/C-OM/actions/runs/49884074553). Managed checksum is FNV-1a, not cryptographic. Browser tests use local loopback only; package/browser installation requires ordinary public dependencies, no paid provider. Keep all existing tests.
+
+Wave 06 observed: 168 additional managed cases passed. Browser runner pinned to Ubuntu 24.04 after unsupported OS failure. Browser job completed without verified four-test success; keep gates open. See [current progress](PROGRESS.md) and [handoff](HANDOFF.md).

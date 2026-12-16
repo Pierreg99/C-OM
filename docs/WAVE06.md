@@ -6,3 +6,6 @@ Use existing managed CI commands. For browser tests, install playwright@1.58.2 i
 
 ## CI repair
 Initial run 49918175476, job 153849388632 failed before browser execution: Playwright 1.58.2 does not support Chromium installation on ubuntu26.04-x64. Browser job only pinned to ubuntu-24.04. Revalidation required.
+
+## Evidence snapshot
+Managed 168/168 passed in [job 153849388677](https://github.com/Pierreg99/C-OM/actions/runs/49918175476/job/153849388677). Browser job completed without verified four-test success; keep gates open. Corrected [run](https://github.com/Pierreg99/C-OM/actions/runs/49918332356): 6/9 successful at inspection.

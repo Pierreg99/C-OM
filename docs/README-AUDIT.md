@@ -6,3 +6,5 @@ Wave 05: new benchmark and concurrency links point to files added in the same pa
 Wave 05 evidence update: README, progress CTA, roadmap, progress and plan synchronized at 74/100; 26 open. New docs references BENCHMARK.md and existing files. Visual rendering not run.
 
 Wave 06 baseline: 76/100, 24 open; progress CTA synchronized. New README targets are included in patch. Studio browser tests are not GitHub README rendering checks.
+
+Wave 06 snapshot: 77/100 accepted and 23 open. README, CTA alt/text, roadmap, plan and progress synchronized. New README source targets checked. Actual GitHub README rendering and complete accessibility review NOT_RUN.
