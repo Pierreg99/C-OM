@@ -1,5 +1,5 @@
 # Plan / Umsetzungsplan
-Prioritized queue for all 27 open phases at Wave 04. [Roadmap](ROADMAP.md) is canonical; [Progress](PROGRESS.md) is the evidence snapshot. Planned work is not completed work.
+Prioritized queue for all 26 open phases at Wave 05. [Roadmap](ROADMAP.md) is canonical; [Progress](PROGRESS.md) is the evidence snapshot. Planned work is not completed work.
 ## Execution order / Reihenfolge
 A and the toolchain inventory in B may proceed independently; C depends on stable SDK contracts, D depends on A–C. At most two engineering tasks at a time; stop on failed regression, missing device, cost approval or ambiguous permission. No unapproved paid APIs, merges or production releases.
 ### A — Native and managed / native und verwaltete Grundlagen
@@ -7,7 +7,6 @@ Owner: designated maintainer / scoped specialist role. Acceptance: C concurrency
 
 - [ ] 018 — Concurrency module
 - [ ] 020 — C benchmark suite
-- [ ] 030 — Native performance report
 - [ ] 040 — Managed test coverage
 
 ### B — Specialist toolchains and devices / Spezialplattformen
@@ -45,4 +44,4 @@ Owner: designated maintainer / scoped specialist role. Acceptance: Dependency au
 - [ ] 099 — Collect all test/device evidence
 - [ ] 100 — Review and release
 ## Next bounded wave
-A: 018/020 implemented on the Wave 05 feature branch, CI pending; 030 consumes measured release benchmark logs. 040 expands managed tests after these gates. See [benchmark protocol](BENCHMARK.md). No invented performance numbers. Handoff: [HANDOFF.md](HANDOFF.md).
+A: 030 measured and accepted; 018/020 await remaining platform evidence. Then 040 expands managed tests. See [benchmark protocol](BENCHMARK.md). No invented performance numbers. Handoff: [HANDOFF.md](HANDOFF.md).

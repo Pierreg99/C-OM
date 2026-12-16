@@ -1,12 +1,12 @@
 # Progress / Fortschritt
-Snapshot: 2026-12-16. Source code tested: `fc5de72015025e327f9a86382e70f863080d7783`. Merged baseline: `aee006eb7193b64bcbe868b2cc609ccaea42c611`. The compare endpoint reported no file differences between these revisions. [PR #3](https://github.com/Pierreg99/C-OM/pull/3) merged before this documentation change.
-## 73 / 100
-73 scoped phases accepted, 27 open. Documentation/configuration gates and runtime gates are counted together; this is not product readiness. Canonical checklist: [ROADMAP.md](ROADMAP.md). Update counts and CTA together only after evidence.
+Snapshot: 2026-12-16 · Wave 05. Tested code `979528b4d778101613da890504ecbbb7bee834cb`. Baseline main `62aa235a64e8d05757f0bda78f66dcdcc8f13be1` passed [8/8 jobs](https://github.com/Pierreg99/C-OM/actions/runs/49866338154).
+## 74 / 100
+74 scoped phases accepted, 26 open. Documentation/configuration and runtime gates are counted together, not product readiness. [Canonical roadmap](ROADMAP.md).
 | Wave | Accepted | Total |
 |---|---:|---:|
 | 1 | 10 | 10 |
 | 2 | 8 | 10 |
-| 3 | 9 | 10 |
+| 3 | 10 | 10 |
 | 4 | 7 | 10 |
 | 5 | 3 | 10 |
 | 6 | 6 | 10 |
@@ -14,7 +14,21 @@ Snapshot: 2026-12-16. Source code tested: `fc5de72015025e327f9a86382e70f863080d7
 | 8 | 3 | 10 |
 | 9 | 10 | 10 |
 | 10 | 7 | 10 |
-## Observed CI evidence
+## Current CI snapshot
+[Wave 05 run](https://github.com/Pierreg99/C-OM/actions/runs/49884074553): 5/8 jobs successful at inspection. Pending jobs are not passed.
+| Job | Status | Source |
+|---|---|---|
+| compiler | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727160764) |
+| managed | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161463) |
+| sanitizers | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161464) |
+| graphics | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161695) |
+| native (ubuntu-latest) | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161782) |
+| apple | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161878) |
+| native (macos-latest) | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161971) |
+| native (windows-latest) | in_progress | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120) |
+Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open. Measured performance report 030: median 1.624 ns/op, five validated samples, [protocol and results](BENCHMARK.md). Managed coverage phase 040 remains open.
+## Previous evidence
+### Wave 04 evidence
 [Run 49448381618](https://github.com/Pierreg99/C-OM/actions/runs/49448381618): all eight jobs successful.
 | Job | Observed |
 |---|---|

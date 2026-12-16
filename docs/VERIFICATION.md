@@ -70,3 +70,18 @@ Main `62aa235a64e8d05757f0bda78f66dcdcc8f13be1`: [run 49866338154](https://githu
 020: bounded checked-add benchmark, five samples plus warmup, validated checksums, monotonic timer; require native and sanitizer CTest.
 030: release benchmark measurement with OS/CPU/toolchain metadata; require actual log and documented timing/limitations.
 040: deferred to next wave. 73/100 remain accepted until Wave 05 execution evidence. Historical tests retained; no merge requested.
+
+## Wave 05 observed evidence
+Tested code `979528b4d778101613da890504ecbbb7bee834cb`, [run 49884074553](https://github.com/Pierreg99/C-OM/actions/runs/49884074553). 5/8 jobs successful at snapshot.
+| Job | Status | Source |
+|---|---|---|
+| compiler | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727160764) |
+| managed | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161463) |
+| sanitizers | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161464) |
+| graphics | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161695) |
+| native (ubuntu-latest) | success | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161782) |
+| apple | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161878) |
+| native (macos-latest) | queued | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727161971) |
+| native (windows-latest) | in_progress | [Job](https://github.com/Pierreg99/C-OM/actions/runs/49884074553/job/153727162120) |
+Linux: 10/10 CTest + 1/1 consumer; ASan/UBSan 10/10 and 2000 fuzz runs; compiler 12 Python + 3 Node. Linux and sanitizer logs verified the two new programs; the full three-platform gate is not yet demonstrated. Keep 018 and 020 open.
+030: close native performance report on observed Release measurement, see [BENCHMARK.md](BENCHMARK.md). 74/100 accepted, 26 open. The documentation-only follow-up commit has not itself been tested yet.

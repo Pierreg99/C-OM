@@ -36,7 +36,7 @@ Ten ordered waves; dependencies flow from core build to release. Implemented fil
 - [x] 027 — Threading module
 - [x] 028 — ECS module
 - [x] 029 — C++ unit test expansion
-- [ ] 030 — Native performance report
+- [x] 030 — Native performance report
 
 ## Wave 4: C# engineering
 - [x] 031 — Console project
